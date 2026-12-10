@@ -183,11 +183,16 @@ function plot_dynasties(use_lang, color)
     if color then
       tex.print(string.format("\\fill [fill={rgb,255:red,%d;green,%d;blue,%d}, fill opacity=%.2f]", get_rgb(v.color)))
     else
-      tex.print(string.format("\\fill [pattern=%s,pattern color=black!10!white]", v.pattern))
+      tex.print(string.format("\\fill [pattern=%s,pattern color=black!25!white]", v.pattern))
     end
     tex.print(string.format("(%.2f,%.2f) rectangle (%.2f,%.2f);", reg_beg, ce2ah(v.ce_beg), reg_end, ce2ah(v.ce_end)))
-    tex.print(string.format("\\node [black!45, %s, font=\\bfseries\\sffamily] at (%.2f, %.2f) {%s};",
+    if color then
+      tex.print(string.format("\\node [black!45, %s, font=\\bfseries\\sffamily] at (%.2f, %.2f) {%s};",
       shifts, x_label, y_label, name))
+    else
+      tex.print(string.format("\\node [black!75, %s, font=\\bfseries\\sffamily] at (%.2f, %.2f) {%s};",
+      shifts, x_label, y_label, name))
+    end
     tex.print("\\end{pgfonlayer}")
   end
 end
@@ -233,20 +238,20 @@ function  plot_axes(use_lang)
     end
   end
 
-  tex.print(string.format("\\node[rotate=90, align=left, anchor=west] () at (%.2f-0.05, -15) {\\footnotesize %s};",
-    regions["kwf"].x, "←" .. get_name(regions["kwf"], use_lang)
-  ))
-  tex.print(string.format("\\node[rotate=90, align=left, anchor=west] () at (%.2f+0.05, -15) {\\footnotesize %s};",
-    regions["bsr"].x, "←" .. get_name(regions["bsr"], use_lang)
-  ))
-  baghdad = {
-    x = regions["erq"].x,
-    name_en = "Bag͡hdād",
-    name_ar = "بغداد"
-  }
-  tex.print(string.format("\\node[rotate=90, align=left, anchor=west] () at (%.2f, -15) {\\footnotesize %s};",
-    baghdad.x, "←" .. get_name(baghdad, use_lang)
-  ))
+  --tex.print(string.format("\\node[rotate=90, align=left, anchor=west] () at (%.2f-0.05, -15) {\\footnotesize %s};",
+  --  regions["kwf"].x, "←" .. get_name(regions["kwf"], use_lang)
+  --))
+  --tex.print(string.format("\\node[rotate=90, align=left, anchor=west] () at (%.2f+0.05, -15) {\\footnotesize %s};",
+  --  regions["bsr"].x, "←" .. get_name(regions["bsr"], use_lang)
+  --))
+  --baghdad = {
+  --  x = regions["erq"].x,
+  --  name_en = "Bag͡hdād",
+  --  name_ar = "بغداد"
+  --}
+  --tex.print(string.format("\\node[rotate=90, align=left, anchor=west] () at (%.2f, -15) {\\footnotesize %s};",
+  --  baghdad.x, "←" .. get_name(baghdad, use_lang)
+  --))
 
 end
 function plot_phase(desc_en, desc_ar, beg_y, end_y, use_lang)
@@ -281,8 +286,8 @@ function M.draw(use_lang, color)
   ))
   plot_dynasties(use_lang, color)
   plot_axes(use_lang)
-  plot_grammarians(use_lang)
-  plot_phases(use_lang)
+  --plot_grammarians(use_lang)
+  --plot_phases(use_lang)
 
   tex.print("\\end{tikzpicture}")
 end
